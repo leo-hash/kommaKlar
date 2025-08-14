@@ -1,0 +1,97 @@
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/mixins";
+
+
+
+// ---------- font style ----------
+
+/* saira-stencil-one-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Saira Stencil One';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../public/fonts/SairaStencilOne/saira-stencil-one-v14-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* allerta-stencil-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Allerta Stencil';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../public/fonts/allertaStencil/allerta-stencil-v18-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* stardos-stencil-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Stardos Stencil';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../public/fonts/StardosStencil/stardos-stencil-v15-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+
+
+// displays and headings
+$headings-margin-bottom:  $spacer * 1.25;
+$display-font-family:     Saira Stencil One, Times, serif;
+$font-family-base:        Allerta Stencil,Avenir, Helvetica, Arial, sans-serif;
+
+
+
+// ---------- color scheme ----------
+
+
+//// override default variables
+//$body-bg:     #fffefe;
+//
+//// define theme-colors
+//$primary:       #bebfb9;
+////$secondary:     #6F897D;
+//$secondary:     #ABA9BC;
+//
+//$dark:          #26273b;
+//$light:         #FFFFFF;
+//
+//$info:          $info;
+//$success:       #007D59;
+//$warning:       #CEA716;
+//$danger:        $danger;
+
+
+// override default variables
+$body-bg:     #fffaed;
+
+// define theme-colors
+$primary:       #D9DAC8;
+$secondary:     #B1BCA6;
+
+$dark:          #292b32;
+$light:         #FFFFFF;
+
+$info:          $info;
+$success:       #007D59;
+$warning:       #CEA716;
+$danger:        $danger;
+
+
+$theme-colors: map-merge($theme-colors,(
+        "primary":    $primary,
+        "secondary":  $secondary,
+
+        "light":      $light,
+        "dark":       $dark,
+
+        "success":    $success,
+        "info":       $info,
+        "warning":    $warning,
+        "danger":     $danger,
+));
+
+
+@import "bootstrap";
+
+

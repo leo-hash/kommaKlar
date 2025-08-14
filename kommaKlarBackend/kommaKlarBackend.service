@@ -1,0 +1,18 @@
+[Unit]
+Description=express server for my kommaKlar website as backend and mongoDB access point
+#Wants=prometheus-mongodb-exporter.service
+
+[Service]
+ExecStart=/usr/bin/node /home/leo/kommaKlarBackend/server.js
+Restart=on-failure
+User=leo
+Group=nogroup
+
+#enviroment variabels -> look into for smoother deployment
+Environment=NODE_ENV=production
+WorkingDirectory=/home/leo/kommaKlarBackend
+
+[Install]
+#WantedBy=nginx.service
+WantedBy=multi-user.target
+

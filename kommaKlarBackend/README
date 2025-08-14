@@ -1,0 +1,19 @@
+---- RUN MANUALLY ---
+node server.js
+
+--- DOCKER DEVELOPMENT---
+BUILD:
+docker build -t komma-klar-api --build-arg NODE_ENV=development .
+
+RUN:
+docker run -p 3000:3000 komma-klar-api
+
+
+--- RUN DOCKER PRODUCTION---
+BUILD:
+docker build -t komma-klar-api --build-arg NODE_ENV=production .
+
+RUN:
+docker run -p 3000:3000 komma-klar-api
+
+

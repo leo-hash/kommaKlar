@@ -1,0 +1,9 @@
+----WITH MKCERT -----
+mkcert localhost
+mv localhost.pem nginx.crt
+mv localhost-key.pem nginx.key
+
+
+not necessary
+if chrome don't accept self-signed certificate, manually import to chrome:
+https://stackoverflow.com/questions/73931726/why-is-my-localhost-self-signed-ssl-certificate-suddenly-invalid-in-chrome

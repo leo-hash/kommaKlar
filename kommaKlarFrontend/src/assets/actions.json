@@ -1,0 +1,37 @@
+[
+  {
+    "id": 0,
+    "name": "Hausaufgaben",
+    "description": "na der üblich scheiß halt",
+    "dateTime": "2023-02-15T08:00:43.053Z",
+    "done": false
+  },
+  {
+    "id": 1,
+    "name": "Prüfungsvorbereitung",
+    "description": "na der üblich scheiß halt",
+    "dateTime": "2023-02-15T08:00:43.053Z",
+    "done": false
+  },
+  {
+    "id": 2,
+    "name": "Sport",
+    "description": "na der üblich scheiß halt",
+    "dateTime": "2023-02-15T08:00:43.053Z",
+    "done": false
+  },
+  {
+    "id": 3,
+    "name": "Therapie",
+    "description": "na der üblich scheiß halt",
+    "dateTime": "2023-02-15T08:00:43.053Z",
+    "done": false
+  },
+  {
+    "id": 4,
+    "name": "Zahnarzt",
+    "description": "na der üblich scheiß halt",
+    "dateTime": "2023-02-15T08:00:43.053Z",
+    "done": false
+  }
+]

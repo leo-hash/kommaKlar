@@ -1,0 +1,23 @@
+---- Docker Run ----
+Without stages:
+ docker build -t frontend .
+ docker run -p 8080:8080 frontend
+
+
+DEVELOPMENT:
+ docker build -t frontend --target development-stage .
+ docker run -p 8080:8080 frontend
+
+PRODUCTION:
+ docker build -t frontend --target production-stage .
+  docker run -p 8080:8080 frontend
+
+
+WITH API_URL ARGUMENT:
+docker build -t frontend \
+  --build-arg API_URL=http://localhost:3000 \
+  .
+
+
+change URL for API:
+main.js -> hostname

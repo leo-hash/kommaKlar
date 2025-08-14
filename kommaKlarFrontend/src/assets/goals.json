@@ -1,0 +1,27 @@
+[
+  {
+    "id": 0,
+    "name": "gesundheit",
+    "description": "na der üblich scheiß halt"
+  },
+  {
+    "id": 1,
+    "name": "ausbilung",
+    "description": "na der üblich scheiß halt"
+  },
+  {
+    "id": 2,
+    "name": "selbsfürsorge",
+    "description": "na der üblich scheiß halt"
+  },
+  {
+    "id": 3,
+    "name": "Gute Beziehung zu Freunden",
+    "description": "na der üblich scheiß halt"
+  },
+  {
+    "id": 4,
+    "name": "Zufriedenheit",
+    "description": "na der üblich scheiß halt"
+  }
+]
