@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+spec:
+  rules:
+    - host: dev.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 443
+
+# ENABLE FOR PRODUCTION, ALSO NEED SECRET
+# TODO: hier kann der fehler liegen, vlt secet erstellen und dann wieder einschalten
+  tls:
+    - hosts:
+        - dev.local
+      secretName: frontend-tls

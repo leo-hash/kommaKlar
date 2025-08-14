@@ -1,0 +1,16 @@
+
+----DOCKER COMPOSE----
+docker compose up
+localhost:8080
+
+
+----Skaffold----
+minikube start
+minikube dashboard      # for webinterface
+
+skaffold dev            # start running clusters in dev mode
+minikube service frontend       # get url/port of frontend
+
+# frontend hostname über ingress definiert unter http://dev.local
+# siehe k8s/dev.local.yaml und nginx.conf.k8s
+echo "$(minikube ip) dev.local" | sudo tee -a /etc/hosts

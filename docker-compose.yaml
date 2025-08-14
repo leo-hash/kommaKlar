@@ -1,0 +1,42 @@
+services:
+  frontend:
+    build:
+      context: ./kommaKlarFrontend
+      dockerfile: Dockerfile
+      args:
+        API_URL: https://localhost:3000/api/
+    container_name: kommaklarfrontend
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - kommaKlar-network
+
+  backend:
+    build: ./kommaKlarBackend
+    container_name: kommaklarbackend
+    ports:
+      - "3000:3000"
+    networks:
+      - kommaKlar-network
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - kommaKlar-network
+
+#    environment:
+#      MONGO_INITDB_ROOT_USERNAME: root
+#      MONGO_INITDB_ROOT_PASSWORD: example
+networks:
+  kommaKlar-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local

@@ -1,0 +1,27 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: kommaklar
+build:
+  artifacts:
+    - image: backend
+      context: kommaKlarBackend
+      docker:
+        dockerfile: Dockerfile
+    - image: frontend
+      context: kommaKlarFrontend
+      docker:
+        dockerfile: Dockerfile
+        buildArgs:
+          API_URL: 'api/'
+          NGINX_CONF: nginx.conf.k8s
+manifests:
+  rawYaml:
+    - k8s/backend-deployment.yaml
+    - k8s/backend-service.yaml
+    - k8s/frontend-deployment.yaml
+    - k8s/frontend-service.yaml
+    - k8s/mongodb-data-persistentvolumeclaim.yaml
+    - k8s/mongodb-deployment.yaml
+    - k8s/mongodb-service.yaml
+    - k8s/dev.local.yaml
