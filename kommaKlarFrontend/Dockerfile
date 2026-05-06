@@ -14,7 +14,6 @@ RUN npm install
 COPY . .
 RUN VUE_APP_API_URL=$API_URL npm run build
 
-# Production stage
 # 2. Produktions-Phase: NGINX als Webserver
 FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
@@ -27,6 +26,6 @@ COPY ${NGINX_CONF} /etc/nginx/conf.d/default.conf
 COPY ./ssl/nginx.crt /etc/nginx/ssl/nginx.crt
 COPY ./ssl/nginx.key /etc/nginx/ssl/nginx.key
 
-# Exponiere Port 80 (HTTPS macht dann Traefik)
+
 EXPOSE 443 80
 CMD ["nginx", "-g", "daemon off;"]
