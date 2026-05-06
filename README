@@ -1,11 +1,12 @@
 ---installation ----
-generate_certs.sh          # generates self-signed certificates
+sh install.sh            # sets .env variables and generates certs
+sh generate_certs.sh     # generates self-signed certificates
 
-TODO: install.sh with npm install etc
 
 ----DOCKER COMPOSE----
+docker compose build
 docker compose up
-localhost:8080
+localhost:80
 
 
 ----Skaffold----
@@ -14,6 +15,8 @@ minikube dashboard      # for webinterface
 
 skaffold dev            # start running clusters in dev mode
 minikube service frontend       # get url/port of frontend
+
+
 
 # frontend hostname über ingress definiert unter http://dev.local
 # siehe k8s/dev.local.yaml und nginx.conf.k8s

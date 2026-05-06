@@ -5,39 +5,46 @@ set -e
 OUTPUT_DIR_FRONTEND="./kommaKlarFrontend/ssl"
 OUTPUT_DIR_BACKEND="./kommaKlarBackend/ssl"
 
-if ! command -v mkcert &> /dev/null; then
-  echo "mkcert is not installed. Install it first."
-  exit 1
+# check mkcert
+if ! command -v mkcert >/dev/null 2>&1; then
+  echo "install mkcert..."
+  sudo apt update
+  sudo apt install -y mkcert
 fi
 
-echo "Installing local CA (if not already done)..."
+# check libnss3-tools
+if ! dpkg -s libnss3-tools >/dev/null 2>&1; then
+  echo "install libnss3-tools..."
+  sudo apt update
+  sudo apt install -y libnss3-tools
+fi
+
+echo "Installing local CA..."
 mkcert -install
 
-
-# Frontend Certificate
+# FRONTEND
 echo "Generating Frontend certificate..."
-mkcert localhost
 mkdir -p "$OUTPUT_DIR_FRONTEND"
 
-mv localhost.pem "$OUTPUT_DIR_FRONTEND/nginx.crt"
-mv localhost-key.pem "$OUTPUT_DIR_FRONTEND/nginx.key"
+mkcert \
+  -cert-file "$OUTPUT_DIR_FRONTEND/nginx.crt" \
+  -key-file "$OUTPUT_DIR_FRONTEND/nginx.key" \
+  localhost 127.0.0.1 ::1
 
-echo "Done!"
-echo "Certificates available at:"
-echo " - $OUTPUT_DIR_FRONTEND/nginx.crt"
-echo " - $OUTPUT_DIR_FRONTEND/nginx.key"
+echo "Frontend cert done"
 
-# Backend Certificate
+# BACKEND
 echo "Generating Backend certificate..."
-mkcert localhost
 mkdir -p "$OUTPUT_DIR_BACKEND"
 
-mv localhost.pem "$OUTPUT_DIR_BACKEND/server.crt"
-mv localhost-key.pem "$OUTPUT_DIR_BACKEND/server.key"
+mkcert \
+  -cert-file "$OUTPUT_DIR_BACKEND/server.crt" \
+  -key-file "$OUTPUT_DIR_BACKEND/server.key" \
+  localhost 127.0.0.1 ::1
 
-echo "Done!"
-echo "Certificates available at:"
-echo " - $OUTPUT_DIR_BACKEND/server.crt"
-echo " - $OUTPUT_DIR_BACKEND/server.key"
+echo "Backend cert done"
 
-# TODO: add IngressSecret
+echo "All certificates generated successfully"
+
+
+# TODO: generate ingressSecret
