@@ -1,3 +1,7 @@
+---installation ----
+generate_certs.sh          # generates self-signed certificates
+
+TODO: install.sh with npm install etc
 
 ----DOCKER COMPOSE----
 docker compose up

@@ -26,5 +26,3 @@ pnpm-debug.log*
 *.key
 *.crt
 
-nginx.conf
-nginx.conf.k8s
